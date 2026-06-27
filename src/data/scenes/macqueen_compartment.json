@@ -1,0 +1,31 @@
+{
+  "id": "macqueen_compartment",
+  "display_name": "MacQueen's Compartment",
+  "background": "res://assets/images/backgrounds/macqueen_compartment.png",
+  "ambient_dialogue": null,
+  "hotspots": [
+    {
+      "id": "door_to_corridor",
+      "label": "Door to Corridor",
+      "examine_text": "Back to the corridor.",
+      "clue_id": null,
+      "dialogue_id": null,
+      "target_scene_id": "corridor",
+      "one_time_only": false,
+      "position": { "x": 150, "y": 400 }
+    }
+  ],
+  "npcs": [
+    {
+      "suspect_id": "hector_macqueen",
+      "initial_dialogue_id": "macqueen_intro",
+      "clue_gated_dialogues": [
+        {
+          "requires_clue": "mcqueen_letter",
+          "dialogue_id": "macqueen_confronted"
+        }
+      ],
+      "position": { "x": 700, "y": 320 }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "corridor",
+  "display_name": "Train Corridor",
+  "background": "res://assets/images/backgrounds/corridor.png",
+  "ambient_dialogue": null,
+  "hotspots": [
+    {
+      "id": "door_to_victims_compartment",
+      "label": "Victim's Compartment",
+      "examine_text": "The compartment where Ratchett was found.",
+      "clue_id": null,
+      "dialogue_id": null,
+      "target_scene_id": "victims_compartment",
+      "one_time_only": false,
+      "position": { "x": 200, "y": 400 }
+    },
+    {
+      "id": "door_to_macqueen_compartment",
+      "label": "MacQueen's Compartment",
+      "examine_text": "The secretary's compartment. A light is on inside.",
+      "clue_id": null,
+      "dialogue_id": null,
+      "target_scene_id": "macqueen_compartment",
+      "one_time_only": false,
+      "position": { "x": 900, "y": 400 }
+    }
+  ],
+  "npcs": [
+    {
+      "suspect_id": "conductor_pierre",
+      "initial_dialogue_id": "conductor_intro",
+      "clue_gated_dialogues": [],
+      "position": { "x": 550, "y": 350 }
+    }
+  ]
+}

@@ -69,9 +69,10 @@ Each Autoload singleton is responsible for exactly one domain. Cross-domain coup
 | Singleton | Sole Responsibility |
 |-----------|-------------------|
 | `GameState` | Storing, serializing, and deserializing all runtime state. Filesystem access is exclusive to this singleton. |
-| `SceneManager` | All Scene transitions and the back-navigation stack. |
+| `SceneManager` | All Scene transitions, the back-navigation stack, and the scene manifest registry. |
 | `DialogueManager` | Loading, advancing, and closing Dialogue sequences. |
 | `InventoryManager` | Adding, removing, and querying Clue items in the Inventory. |
+| `CursorManager` | Setting cursor texture based on hover context (examine, talk, navigate, wait, default). |
 
 ---
 

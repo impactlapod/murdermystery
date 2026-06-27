@@ -21,11 +21,12 @@ All code and assets originate under `res://src/`. Nothing outside `src/` should 
 res://
 ├── src/
 │   ├── core/                        # Autoload singletons and shared utilities
-│   │   ├── constants.gd             # All shared numeric, string, and color constants
+│   │   ├── constants.gd             # All shared numeric, string, and path constants
 │   │   ├── game_state.gd            # GameState autoload — save/load, runtime state
-│   │   ├── scene_manager.gd         # SceneManager autoload — transitions, back-nav stack
+│   │   ├── scene_manager.gd         # SceneManager autoload — transitions, manifest registry
 │   │   ├── dialogue_manager.gd      # DialogueManager autoload — dialogue sequencing
-│   │   └── inventory_manager.gd     # InventoryManager autoload — clue collection
+│   │   ├── inventory_manager.gd     # InventoryManager autoload — clue collection
+│   │   └── cursor_manager.gd        # CursorManager autoload — cursor state and texture
 │   │
 │   ├── ui/
 │   │   ├── theme/
@@ -65,12 +66,12 @@ res://
 │   │           └── accusation_ui.gd
 │   │
 │   ├── scenes/                      # Playable game-scenes (one or more organisms)
+│   │   ├── investigation/           # Generic data-driven location template (all locations share this)
+│   │   │   ├── investigation.tscn
+│   │   │   └── investigation.gd
 │   │   ├── main_menu/
 │   │   │   ├── main_menu.tscn
 │   │   │   └── main_menu.gd
-│   │   ├── orient_express/          # Example investigation location
-│   │   │   ├── orient_express.tscn
-│   │   │   └── orient_express.gd
 │   │   ├── victory/
 │   │   │   ├── victory.tscn
 │   │   │   └── victory.gd
@@ -79,20 +80,27 @@ res://
 │   │       └── failure.gd
 │   │
 │   └── data/                        # Static game data resources (no logic)
-│       ├── clues/                   # One .tres or .json per clue definition
+│       ├── clues/                   # One .json per clue definition
 │       ├── dialogues/               # One .json per dialogue sequence
-│       ├── deductions/              # One .tres or .json per deduction rule
-│       └── suspects/                # One .tres or .json per suspect definition
+│       ├── deductions/              # One .json per deduction rule
+│       ├── suspects/                # One .json per suspect definition
+│       └── scenes/                  # One .json scene manifest per location
 │
 ├── assets/                          # Raw art and audio (no GDScript)
 │   ├── fonts/
+│   │   ├── ui/              # Fonts for UI panels, buttons, labels
+│   │   └── dialogue/        # Font for dialogue boxes
 │   ├── images/
-│   │   ├── backgrounds/
-│   │   ├── characters/
+│   │   ├── backgrounds/     # Full-scene backgrounds (1280×720 px, one per scene_id)
+│   │   ├── characters/      # NPC portraits (256×256 px, one per suspect_id)
+│   │   ├── clues/           # Clue item icons (64×64 px, one per clue_id)
 │   │   └── ui/
+│   │       ├── cursors/     # Custom cursor images (32×32 px)
+│   │       ├── icons/       # Misc UI icons (32×32 px)
+│   │       └── panels/      # Panel decorations and borders
 │   └── audio/
-│       ├── music/
-│       └── sfx/
+│       ├── music/           # Background music (.ogg)
+│       └── sfx/             # Sound effects (.ogg)
 │
 ├── design/                          # Design and requirements documentation
 ├── project.godot
@@ -112,6 +120,7 @@ res://
 | Playable location scenes | `src/scenes/<location_name>/` |
 | Victory / failure / menu scenes | `src/scenes/<scene_name>/` |
 | Clue, dialogue, deduction data | `src/data/<type>/` |
+| Scene manifests | `src/data/scenes/` |
 | Fonts, images, audio | `assets/` — no `.gd` files here |
 
 ### Naming Conventions

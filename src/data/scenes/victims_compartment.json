@@ -1,0 +1,39 @@
+{
+  "id": "victims_compartment",
+  "display_name": "Victim's Compartment",
+  "background": "res://assets/images/backgrounds/victims_compartment.png",
+  "ambient_dialogue": null,
+  "hotspots": [
+    {
+      "id": "floor_near_body",
+      "label": "Floor Near Body",
+      "examine_text": "A pocket watch, stopped at 1:15. Was this when he died?",
+      "clue_id": "broken_watch",
+      "dialogue_id": null,
+      "target_scene": null,
+      "one_time_only": true,
+      "position": { "x": 320, "y": 480 }
+    },
+    {
+      "id": "writing_desk",
+      "label": "Writing Desk",
+      "examine_text": "A crumpled letter. It's addressed to Ratchett — signed 'H.M.'",
+      "clue_id": "mcqueen_letter",
+      "dialogue_id": null,
+      "target_scene": null,
+      "one_time_only": true,
+      "position": { "x": 640, "y": 300 }
+    },
+    {
+      "id": "door_to_corridor",
+      "label": "Door to Corridor",
+      "examine_text": "The door leads out to the corridor.",
+      "clue_id": null,
+      "dialogue_id": null,
+      "target_scene_id": "corridor",
+      "one_time_only": false,
+      "position": { "x": 1100, "y": 400 }
+    }
+  ],
+  "npcs": []
+}

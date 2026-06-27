@@ -214,3 +214,101 @@ The default `current_scene` value SHALL be defined as `Constants.DEFAULT_SCENE`.
 | Dialogue clue references must resolve | Every `requires_clue` value in any dialogue file must match an `id` in `src/data/clues/`. |
 | Deduction clue references must resolve | Every entry in `required_clues` in any deduction file must match an `id` in `src/data/clues/`. |
 | Dialogue line indices must be in-bounds | Every `next_line` value must be a valid zero-based index within its parent `lines` array. |
+
+---
+
+## 8. Scene Manifest
+
+**Location:** `res://src/data/scenes/<scene_id>.json`  
+**Loaded by:** `SceneManager` when transitioning to a scene.  
+**One file per playable location.**
+
+The scene manifest is the data-driven definition of what exists in a location — hotspots, NPCs, navigation exits, and background art. The Godot `.tscn` scene file reads this manifest at runtime to populate itself, rather than having hotspot configuration hardcoded in the scene tree.
+
+```json
+{
+  "id": "victims_compartment",
+  "display_name": "Victim's Compartment",
+  "background": "res://assets/images/backgrounds/victims_compartment.png",
+  "hotspots": [
+    {
+      "id": "floor_near_body",
+      "label": "Floor Near Body",
+      "examine_text": "A pocket watch, stopped at 1:15. Was this when he died?",
+      "clue_id": "broken_watch",
+      "dialogue_id": null,
+      "target_scene": null,
+      "one_time_only": true,
+      "position": { "x": 320, "y": 480 }
+    },
+    {
+      "id": "writing_desk",
+      "label": "Writing Desk",
+      "examine_text": "A crumpled letter. It's addressed to Ratchett — signed 'H.M.'",
+      "clue_id": "mcqueen_letter",
+      "dialogue_id": null,
+      "target_scene": null,
+      "one_time_only": true,
+      "position": { "x": 640, "y": 300 }
+    },
+    {
+      "id": "door_to_corridor",
+      "label": "Door to Corridor",
+      "examine_text": "The door to the corridor.",
+      "clue_id": null,
+      "dialogue_id": null,
+      "target_scene_id": "corridor",
+      "one_time_only": false,
+      "position": { "x": 1100, "y": 400 }
+    }
+  ],
+  "npcs": [],
+  "ambient_dialogue": null
+}
+```
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | String | Yes | Unique identifier. Must match the filename and the Godot scene directory name. |
+| `display_name` | String | Yes | Human-readable name shown in the HUD or scene title. |
+| `background` | String (res:// path) | Yes | Path to the background image in `assets/images/backgrounds/`. |
+| `hotspots` | Array of Hotspot | Yes | All interactive points in the scene. May be empty array. |
+| `npcs` | Array of NPC entry | Yes | NPCs present in the scene with their initial dialogue IDs. May be empty array. |
+| `ambient_dialogue` | String or null | No | A `dialogue_id` that plays automatically when the scene loads (e.g. an intro monologue). |
+
+**Hotspot entry:**
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | String | Yes | Unique within the scene. Used as the exhaustion key in GameState. |
+| `label` | String | Yes | Tooltip or description label shown on hover. |
+| `examine_text` | String | Yes | Text shown in the scene description label when no other action fires. |
+| `clue_id` | String or null | Yes | If set, collecting this clue is the primary action. |
+| `dialogue_id` | String or null | Yes | If set, starts this dialogue sequence. |
+| `target_scene_id` | String or null | Yes | If set, navigates to this `scene_id` via `SceneManager.go_to_scene_id()`. |
+| `one_time_only` | Boolean | Yes | If true, hotspot is marked exhausted after first interaction. |
+| `position` | `{ "x": Number, "y": Number }` | Yes | Pixel position of the hotspot center in the scene. |
+
+**NPC entry:**
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `suspect_id` | String | Yes | Must match a `id` in `src/data/suspects/`. |
+| `initial_dialogue_id` | String | Yes | Dialogue played when player clicks the NPC with no relevant clue. |
+| `clue_gated_dialogues` | Array of ClueGatedDialogue | No | Additional dialogues unlocked by clue possession. |
+| `position` | `{ "x": Number, "y": Number }` | Yes | Pixel position of the NPC hotspot. |
+
+**ClueGatedDialogue entry:**
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `requires_clue` | String | Yes | `clue_id` that must be in inventory to trigger this dialogue instead of `initial_dialogue_id`. |
+| `dialogue_id` | String | Yes | The dialogue to start when the clue condition is met. |
+
+**Constraints:**
+- `id` must match the filename (e.g. `victims_compartment.json`).
+- All `clue_id` values must resolve to files in `src/data/clues/`.
+- All `dialogue_id` values must resolve to files in `src/data/dialogues/`.
+- All `target_scene` values must resolve to files in `src/data/scenes/`.
+- All `suspect_id` values in `npcs` must resolve to files in `src/data/suspects/`.
+- Action priority within a hotspot: `clue_id` first, then `dialogue_id`, then `target_scene_id` (Req 2.7).
